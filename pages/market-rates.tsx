@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabaseClient'
 import Link from 'next/link'
 
 // 1. IMPORT REACT QUERY & DEBOUNCE
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, keepPreviousData } from '@tanstack/react-query'
 import { useDebounce } from 'use-debounce'
 import { Spinner } from '../components/Spinner'
 
@@ -82,7 +82,7 @@ const MarketRatesPage: NextPage = () => {
     // The query function
     queryFn: () => fetchRates(page, perPage, debouncedSearch),
     // This keeps data on screen while new data loads in the background
-    keepPreviousData: true,
+    placeholderData: keepPreviousData,
     // Only run query if user is authenticated
     enabled: !!user && !authLoading,
     refetchOnWindowFocus: false, // 👈 FIX - Prevent refetch on tab switch
