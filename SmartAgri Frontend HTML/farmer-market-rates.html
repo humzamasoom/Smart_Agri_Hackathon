@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Agriculture Market Tracker - Farmer View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4C763B",
+                        "background-light": "#fafbf9",
+                        "background-dark": "#171c16",
+                        "text-heading": "#043915",
+                        "text-body": "#333333",
+                        "text-body-dark": "#E0E0E0",
+                        "accent-secondary": "#B0CE88",
+                        "accent-tertiary": "#FFFD8F",
+                        "border-light": "#ecf0eb",
+                        "border-dark": "#2a3429",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-body dark:text-text-body-dark">
+<div class="relative flex min-h-screen w-full">
+<aside class="flex flex-col w-64 bg-white dark:bg-background-dark border-r border-border-light dark:border-border-dark">
+<div class="p-6 border-b border-border-light dark:border-border-dark flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-3xl">agriculture</span>
+<h2 class="text-text-heading dark:text-accent-secondary text-lg font-bold">SmartAgri</h2>
+</div>
+<div class="p-4 flex flex-col gap-4 flex-grow">
+<div class="flex items-center gap-3 mb-4">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAH8p1R8KcRJzAjP9TCBLJoyO53gN-BKXJdYUSajTNvAt8UvBY_Fen1ZCon42_rqA2wrw2e2TBHZRvbEr90dIolc9YanOYqFBrgUbKG_LEBAdPHjl6NUstERinXyk-AVwqESKWZXHeFcYNc6mAc42KPEl5e0IiiHY3P7cdG4sem659g_kd_hdxDtxS5Ow-0Pj_1qPWWUtT12nEoavGvV4vl_TRehiJOW1Vtz58ggla3nhNI7Jlj2eMvA4g1bGw1PMQ0nN0Ve-Z-LYtj");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-body dark:text-white text-base font-medium leading-normal">John Farmer</h1>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-light dark:hover:bg-border-dark" href="#">
+<span class="material-symbols-outlined text-text-body dark:text-text-body-dark">dashboard</span>
+<p class="text-text-body dark:text-text-body-dark text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-accent-secondary dark:bg-primary/20" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<p class="font-bold text-sm leading-normal">Market Rates</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-light dark:hover:bg-border-dark" href="#">
+<span class="material-symbols-outlined text-text-body dark:text-text-body-dark">bar_chart</span>
+<p class="text-text-body dark:text-text-body-dark text-sm font-medium leading-normal">Analytics</p>
+</a>
+</nav>
+</div>
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-light dark:hover:bg-border-dark" href="#">
+<span class="material-symbols-outlined text-text-body dark:text-text-body-dark">settings</span>
+<p class="text-text-body dark:text-text-body-dark text-sm font-medium leading-normal">Settings</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-border-light dark:hover:bg-border-dark mt-2" href="#">
+<span class="material-symbols-outlined text-text-body dark:text-text-body-dark">logout</span>
+<p class="text-text-body dark:text-text-body-dark text-sm font-medium leading-normal">Logout</p>
+</a>
+</div>
+</aside>
+<main class="flex-1 p-8 bg-background-light dark:bg-[#1f241e]">
+<div class="w-full max-w-7xl mx-auto">
+<div class="flex flex-wrap justify-between items-center gap-3 pb-6 border-b border-border-light dark:border-border-dark">
+<h1 class="text-text-heading dark:text-white text-3xl font-bold leading-tight">Daily Market Rates</h1>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 py-6">
+<div class="lg:col-span-2">
+<label class="flex flex-col min-w-40 h-12 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-primary dark:text-accent-secondary flex border border-r-0 border-border-light dark:border-border-dark bg-white dark:bg-background-dark items-center justify-center pl-4 rounded-l-lg">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-body dark:text-text-body-dark focus:outline-none focus:ring-2 focus:ring-primary h-full placeholder:text-gray-500 px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal border border-border-light dark:border-border-dark bg-white dark:bg-background-dark" placeholder="Search Item (e.g., Wheat)" value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex h-12 w-full items-center justify-between gap-x-2 rounded-lg border border-border-light dark:border-border-dark px-4 bg-white dark:bg-background-dark">
+<p class="text-text-body dark:text-text-body-dark text-sm font-medium leading-normal">Filter by Crop</p>
+<span class="material-symbols-outlined text-text-body dark:text-text-body-dark">arrow_drop_down</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex h-12 w-full items-center justify-between gap-x-2 rounded-lg border border-border-light dark:border-border-dark px-4 bg-white dark:bg-background-dark">
+<p class="text-text-body dark:text-text-body-dark text-sm font-medium leading-normal">Select Date Range</p>
+<span class="material-symbols-outlined text-text-body dark:text-text-body-dark">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<div class="bg-white dark:bg-background-dark border border-border-light dark:border-border-dark rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-background-light dark:bg-[#1f241e]">
+<tr>
+<th class="p-4 text-sm font-bold text-text-heading dark:text-white uppercase tracking-wider">
+<div class="flex items-center gap-2 cursor-pointer">Item Name <span class="material-symbols-outlined text-base">swap_vert</span></div>
+</th>
+<th class="p-4 text-sm font-bold text-text-heading dark:text-white uppercase tracking-wider">
+<div class="flex items-center gap-2 cursor-pointer">Today's Price <span class="material-symbols-outlined text-base">swap_vert</span></div>
+</th>
+<th class="p-4 text-sm font-bold text-text-heading dark:text-white uppercase tracking-wider">
+<div class="flex items-center gap-2 cursor-pointer">Date <span class="material-symbols-outlined text-base">swap_vert</span></div>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr>
+<td class="p-4 whitespace-nowrap font-medium text-text-body dark:text-text-body-dark">Wheat</td>
+<td class="p-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span>$15.50 / bushel</span>
+<span class="material-symbols-outlined text-green-600">arrow_upward</span>
+</div>
+</td>
+<td class="p-4 whitespace-nowrap text-gray-500 dark:text-gray-400">Oct 26, 2023</td>
+</tr>
+<tr>
+<td class="p-4 whitespace-nowrap font-medium text-text-body dark:text-text-body-dark">Corn</td>
+<td class="p-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span>$7.25 / bushel</span>
+<span class="material-symbols-outlined text-red-600">arrow_downward</span>
+</div>
+</td>
+<td class="p-4 whitespace-nowrap text-gray-500 dark:text-gray-400">Oct 26, 2023</td>
+</tr>
+<tr>
+<td class="p-4 whitespace-nowrap font-medium text-text-body dark:text-text-body-dark">Soybeans</td>
+<td class="p-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span>$13.80 / bushel</span>
+<span class="material-symbols-outlined text-green-600">arrow_upward</span>
+</div>
+</td>
+<td class="p-4 whitespace-nowrap text-gray-500 dark:text-gray-400">Oct 26, 2023</td>
+</tr>
+<tr>
+<td class="p-4 whitespace-nowrap font-medium text-text-body dark:text-text-body-dark">Tomatoes</td>
+<td class="p-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span>$2.10 / lb</span>
+<span class="material-symbols-outlined text-gray-500">horizontal_rule</span>
+</div>
+</td>
+<td class="p-4 whitespace-nowrap text-gray-500 dark:text-gray-400">Oct 26, 2023</td>
+</tr>
+<tr>
+<td class="p-4 whitespace-nowrap font-medium text-text-body dark:text-text-body-dark">Potatoes</td>
+<td class="p-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span>$0.85 / lb</span>
+<span class="material-symbols-outlined text-green-600">arrow_upward</span>
+</div>
+</td>
+<td class="p-4 whitespace-nowrap text-gray-500 dark:text-gray-400">Oct 26, 2023</td>
+</tr>
+<tr>
+<td class="p-4 whitespace-nowrap font-medium text-text-body dark:text-text-body-dark">Carrots</td>
+<td class="p-4 whitespace-nowrap">
+<div class="flex items-center gap-2">
+<span>$1.20 / lb</span>
+<span class="material-symbols-outlined text-red-600">arrow_downward</span>
+</div>
+</td>
+<td class="p-4 whitespace-nowrap text-gray-500 dark:text-gray-400">Oct 26, 2023</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between p-4 border-t border-border-light dark:border-border-dark">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-border-light dark:border-border-dark hover:bg-border-light dark:hover:bg-border-dark disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span> Previous
+                    </button>
+<div class="flex items-center gap-2 text-sm">
+<a class="px-3 py-1 rounded-md bg-primary text-white font-bold" href="#">1</a>
+<a class="px-3 py-1 rounded-md hover:bg-border-light dark:hover:bg-border-dark" href="#">2</a>
+<a class="px-3 py-1 rounded-md hover:bg-border-light dark:hover:bg-border-dark" href="#">3</a>
+<span>...</span>
+<a class="px-3 py-1 rounded-md hover:bg-border-light dark:hover:bg-border-dark" href="#">8</a>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-border-light dark:border-border-dark hover:bg-border-light dark:hover:bg-border-dark">
+                        Next <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
